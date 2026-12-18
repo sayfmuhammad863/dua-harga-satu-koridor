@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dua Harga, Satu Koridor — Catatan Peserta tentang Assetrix</title>
+<meta name="description" content="Penjelasan bahasa Indonesia tentang harga mint, backing per token, koridor harga, dan redemption netral pada protokol Assetrix.">
+<style>
+body{font-family:Georgia,serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.65;color:#1a1a1a;background:#fdfcf8}
+h1{font-size:2.2rem;line-height:1.15}h2{margin-top:2em}
+.notice{border:1px solid #999;padding:12px 16px;background:#fff}
+img{max-width:100%;height:auto}
+code{background:#eee;padding:1px 5px}
+</style>
+</head>
+<body>
+<p class="notice">Ini situs peserta program Early Birds, bukan situs resmi proyek. Situs resminya ada di <a href="https://assetrix.org" rel="nofollow sponsored">assetrix.org</a>. Tulisan ini penjelasan mekanisme, bukan saran keuangan dan bukan ajakan membeli apa pun. #AssetrixEarlyBirds</p>
+
+<h1>Dua Harga, Satu Koridor</h1>
+<p><img src="banner.png" alt="Banner dua harga satu koridor"></p>
+
+<p>Kesalahpahaman paling gampang soal Assetrix adalah mencampur dua harga yang sebenarnya dikerjakan oleh dua pihak berbeda. Harga pertama adalah harga mint, yaitu harga saat kontrak menciptakan token baru untuk orang yang menyetor jaminan. Harga ini dihitung kontrak mengikuti kurva yang diterbitkan, dan menurut dokumennya tidak pernah turun. Harga kedua adalah harga pasar, yaitu harga token yang sudah beredar ketika diperjualbelikan orang. Protokol tidak mengatur harga pasar, dan harga pasar bisa turun. Kalau dua harga ini dicampur, orang akan membaca “harga mint selalu naik” seolah-olah itu janji harga pasar selalu naik. Padahal bukan itu maksudnya, dan dokumen resmi proyek justru berulang kali memisahkan keduanya.</p>
+
+<h2>Koridor: lantai dan langit-langit yang dijaga arbitrase</h2>
+<p>Harga pasar hidup di dalam koridor. Lantainya adalah backing per token: total cadangan dibagi jumlah token yang beredar, jadi itulah jatah cadangan yang berdiri di belakang satu token. Langit-langitnya adalah harga mint yang berlaku saat itu. Dua batas ini bukan dijaga oleh tim yang menekan tombol, melainkan oleh insentif arbitrase. Kalau harga pasar naik jauh di atas harga mint, pembeli yang waras akan memilih menyetor jaminan dan mencetak token baru langsung dari kontrak, karena itu lebih murah daripada membeli di pasar. Sebaliknya, kalau harga pasar jatuh di bawah backing lebih jauh daripada biaya redemption, orang bisa membeli token murah lalu menebusnya ke kontrak untuk mengambil jatah cadangannya. Di antara dua batas itu, harga adalah urusan pasar sepenuhnya. Koridor membatasi seberapa jauh harga bisa jatuh relatif terhadap cadangan, tetapi koridor bukan jaminan harga tidak turun. Token tetap bisa bergerak mendekati lantainya.</p>
+
+<h2>Redemption netral: keluar tanpa menggerus yang tinggal</h2>
+<p>Bagian yang menurut saya paling menarik adalah redemption yang netral. Bayangkan cadangan berisi 1.000 dolar dan ada 100 token beredar, sehingga backing per token adalah 10 dolar. Seorang pemegang menebus 10 token. Ia mengambil jatah proporsionalnya, yaitu 100 dolar sebelum biaya redemption. Setelah itu cadangan tersisa 900 dolar dan token beredar tersisa 90, sehingga backing per token tetap 10 dolar. Keluarnya satu orang adalah pengurangan di kedua sisi pecahan, bukan pajak yang dibebankan ke orang yang masih tinggal. Inilah yang membuat kepanikan keluar tidak otomatis merusak lantai bagi semua orang: tidak ada keuntungan berlari lebih dulu hanya karena takut jatahmu menyusut akibat orang lain keluar lebih awal. Biaya redemption sendiri tetap tinggal di cadangan, dan dokumen menyebut pengalinya membesar ketika backing sedang turun jauh dari rekor tertingginya, lalu kembali normal ketika backing pulih.</p>
+
+<h2>Posisi dan token adalah dua hal berbeda</h2>
+<p>Selain token yang beredar, ada yang namanya posisi: token non-fungible yang memegang jaminannya sendiri pada harga masuknya sendiri. Posisi bisa ditebus kapan saja dan setorannya kembali utuh dalam mata uang yang dibawa; biaya memegang posisi adalah biaya peluang modal yang menganggur, bukan kehilangan nominal. Pilihan lainnya adalah menutup posisi: jaminan berpindah ke cadangan bersama dan pemegang menerima token ASTRX yang beredar. Penutupan yang menaikkan backing tidak dikenai biaya, sedangkan penutupan yang mengencerkan backing membayar biaya dilusi. Jadi posisi dan token menanggung risiko yang berbeda. Posisi menanggung risiko waktu dan risiko mata uang jaminannya sendiri, sedangkan token menanggung risiko pasar di dalam koridor. Memahami perbedaan ini penting sebelum menilai apakah desainnya masuk akal untuk kebutuhan seseorang.</p>
+
+<h2>Suara dibayar dengan membakar token</h2>
+<p>Parameter yang boleh berubah — misalnya biaya, kedalaman perlindungan backing, cara pengembalian dana, dan mata uang jaminan yang diterima — diputuskan pemegang token lewat suara. Suara diberikan dengan membakar token, dan jaminan dari token yang dibakar tetap tinggal di cadangan untuk semua yang tersisa. Artinya pengaruh punya harga nyata, dan setiap suara sekaligus sedikit menaikkan backing per token karena jumlah token berkurang sementara cadangan tidak ikut berkurang. Sisi sebaliknya juga jujur: suara sebanding dengan kesediaan membakar, jadi ini bukan demokrasi satu orang satu suara. Ada hal-hal yang tidak bisa diubah suara siapa pun menurut dokumennya: redemption tetap terbuka, penutupan posisi tetap gratis dalam arti tidak ada biaya penutupan terpisah, dan harga mint tidak turun. Kontraknya sendiri dirancang tidak bisa di-upgrade setelah deploy.</p>
+
+<h2>Batas jujur yang perlu diingat</h2>
+<p>Pertama, kontrak mainnet belum deploy; dokumen menyebut target deploy paling lambat 1 Maret 2027 dan secara terbuka mengatakan itu target, bukan komitmen. Kedua, koridor bukan lantai harga dalam dolar yang tetap: kalau mata uang di cadangan sendiri jatuh nilainya, lantai ikut jatuh karena diukur dari isi cadangan. Ketiga, timnya pseudonim, jadi akuntabilitas yang ditawarkan adalah kontrak yang tidak bisa diubah, kode yang akan dibuka, dan dokumen dengan checksum — bukan nama besar yang bisa ditagih. Keempat, audit eksternal belum menggantikan pengujian proyek sendiri; dokumen menyebut verifikasi internal dan implementasi referensi, dan itu mendahului, bukan menggantikan, peninjauan pihak lain. Kelima, tidak ada yang boleh meminta seed phrase atas nama proyek, dan halaman resmi menegaskan permintaan seperti itu adalah pencurian.</p>
+
+<p>Ringkasnya, Assetrix memisahkan harga menciptakan token, yang diatur kontrak dan hanya naik, dari harga memperdagangkan token, yang diatur pasar dan bebas turun. Setiap token didukung jatah cadangan yang tidak menyusut hanya karena orang lain keluar, dan pemegang mengarahkan parameter dengan membakar token yang mereka atur. Itu desain yang bisa diperdebatkan, tetapi setidaknya bisa diperiksa dari dokumen primernya di <a href="https://assetrix.org" rel="nofollow sponsored">assetrix.org</a> dan aturan program Early Birds di <a href="https://assetrix.org/early-birds/" rel="nofollow sponsored">assetrix.org/early-birds</a>. #AssetrixEarlyBirds</p>
+</body>
+</html>
